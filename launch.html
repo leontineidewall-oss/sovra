@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>launch · SOVRA</title>
+<meta name="description" content="Launch a coin on SOVRA and found a nation: 100 land, its fees as its army, 20% of every beaten neighbour's chest to its holders.">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="launch · SOVRA"><meta property="og:description" content="Launch a coin on SOVRA and found a nation: 100 land, its fees as its army, 20% of every beaten neighbour's chest to its holders."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="launch · SOVRA"><meta name="twitter:description" content="Launch a coin on SOVRA and found a nation: 100 land, its fees as its army, 20% of every beaten neighbour's chest to its holders."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/ms8.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/mo4.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/sovra.css">
+</head><body>
+<div class="dotbg"></div>
+<header class="top"><a class="wm" href="/"><span data-mark></span>SOVRA</a>
+<nav class="links"><a href="/">Home</a><a href="/map">The map</a><a href="/launch">Launch</a><a href="/docs">Docs</a></nav>
+<div class="r"><span class="clock hide-s" title="time until the next war">next war <b data-clock>—</b></span><button class="ib" data-sound aria-label="sound" title="sound">♪</button><button class="btn sm v" data-wallet>connect</button></div><div class="prog"></div></header>
+<main>
+<section class="pagehd"><div class="wrap">
+  <div class="eyb"><b>launch</b> found a nation</div>
+  <h1 class="hd">Launch a coin.<br><em>Found a nation.</em></h1>
+  <p class="lede">Your coin joins the map with 100 land. Its 1% trading fee is its army and its war chest. Win a war and your holders take 20% of the loser's chest, in SOL.</p>
+  <div style="margin-top:18px"><span class="pill"><i id="pdot"></i><span id="pst">checking the pad…</span></span></div>
+</div></section>
+<section class="wrap launchgrid">
+  <div class="card panel" style="padding:22px">
+    <div class="k">the coin · permanent once launched</div>
+    <div class="field"><label>image <span>png, jpg, webp or gif · up to 1.5 MB</span></label><label class="drop" id="drop"><input type="file" id="img" accept="image/png,image/jpeg,image/webp,image/gif" hidden><span id="droptxt">drop an image, or click</span></label></div>
+    <div class="field"><label>name <span id="nl">0/32</span></label><input id="name" maxlength="32" placeholder="the name of your nation" autocomplete="off"></div>
+    <div class="field"><label>ticker <span id="tl">0/10</span></label><input id="ticker" maxlength="10" placeholder="TICKER" autocomplete="off" style="text-transform:uppercase"></div>
+    <div class="field"><label>description <span>optional</span></label><textarea id="desc" maxlength="280" placeholder="what your nation stands for"></textarea></div>
+    <div class="field"><label>x <span>optional</span></label><input id="xurl" placeholder="https://x.com/…" autocomplete="off"></div>
+    <div class="field"><label>first buy <span>optional · SOL, in the same transaction</span></label><input id="buy" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+    <button class="btn v" id="go" style="width:100%;margin-top:18px;height:48px">found the nation</button>
+    <div class="status" id="st"></div>
+  </div>
+  <div style="display:grid;gap:18px">
+    <div class="card preview" style="padding:22px"><div class="k">preview</div>
+      <div style="display:flex;gap:14px;align-items:center;margin-top:14px"><div class="flagc" id="pimg">?</div><div><div class="big" id="psym" style="font-size:30px">$TICKER</div><div class="dim" id="pname" style="font-size:13px">your nation</div></div></div>
+      <div style="margin-top:14px"><div class="kv"><span>starts with</span><span>100 land</span></div><div class="kv"><span>army</span><span>its 1% trading fee</span></div><div class="kv"><span>first war</span><span>the hour after it lands on the map</span></div><div class="kv"><span>a win pays holders</span><span>20% of the loser's chest</span></div><div class="kv"><span>you pay</span><span>network fees<span id="pbuy"></span></span></div></div></div>
+    <div class="card" style="padding:22px"><div class="k">what you sign</div><p class="dim" style="font-size:14px;margin:10px 0 0">One transaction, in your own wallet: create the coin on the bonding curve, with your first buy if you set one. SOVRA never holds your keys or your SOL.</p></div>
+  </div>
+</section>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:14px"><span data-mark></span>SOVRA</a><span>Every coin is a nation.</span><span class="sp"><a href="/map">map</a><a href="/launch">launch</a><a href="/docs">docs</a></span></div></footer>
+</main>
+<script src="/assets/js/core.js"></script><script src="/assets/js/pad.js"></script><script src="/assets/js/launch.js"></script>
+</body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>docs · SOVRA</title>
+<meta name="description" content="SOVRA, the rules: nations, armies, the hourly war, the roll from a Solana block hash, the spoils, the API.">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="docs · SOVRA"><meta property="og:description" content="SOVRA, the rules: nations, armies, the hourly war, the roll from a Solana block hash, the spoils, the API."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="docs · SOVRA"><meta name="twitter:description" content="SOVRA, the rules: nations, armies, the hourly war, the roll from a Solana block hash, the spoils, the API."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/ms8.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/mo4.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/sovra.css">
+</head><body>
+<div class="dotbg"></div>
+<header class="top"><a class="wm" href="/"><span data-mark></span>SOVRA</a>
+<nav class="links"><a href="/">Home</a><a href="/map">The map</a><a href="/launch">Launch</a><a href="/docs">Docs</a></nav>
+<div class="r"><span class="clock hide-s" title="time until the next war">next war <b data-clock>—</b></span><button class="ib" data-sound aria-label="sound" title="sound">♪</button><button class="btn sm v" data-wallet>connect</button></div><div class="prog"></div></header>
+<main>
+<section class="pagehd"><div class="wrap"><div class="eyb"><b>the rules</b> sovra, plainly</div><h1 class="hd">Every coin<br>is a <em>nation.</em></h1></div></section>
+<section class="wrap man">
+<nav><a href="#nations">nations</a><a href="#army">the army</a><a href="#map">the map</a><a href="#war">the war</a><a href="#verify">the roll</a><a href="#spoils">the spoils</a><a href="#pad">the pad</a><a href="#limits">limits</a><a href="#api">api</a><a href="#terminal">terminal</a></nav>
+<article>
+<h2 id="nations">nations</h2><p>The map holds the <b>24 memecoins on Solana that traded the most in the last hour</b>, read from Jupiter's public token lists (top traded, top trending, top organic). A memecoin here means Jupiter tags it meme, or it was born on a launchpad like pump.fun or bonk.fun. A coin needs at least $40K of liquidity and $300K market cap. Stocks, stablecoins and wrapped coins are left out. A coin that drops off keeps its land until it comes back.</p>
+<h2 id="army">the army</h2><p>A nation's army is its <b>trading volume over the last hour</b>, in dollars (buys plus sells, from Jupiter). For coins launched on SOVRA's own pad, the army is its 1% launchpad fee, which is the same thing at one hundredth of the size.</p>
+<h2 id="map">the map</h2><p>One continent of hex tiles that never changes. Each nation's capital is placed from a hash of its coin address. Each tile belongs to the capital with the smallest <code>distance ÷ √(land ÷ 100)</code>, so more land means wider borders. Two nations are neighbours if any of their tiles touch.</p>
+<h2 id="war">the war</h2><p>The first time an hour is seen, its fights are set and frozen: nations in order of army, each pairs with its strongest neighbour that's still free. Nobody fights twice in an hour. A nation's odds are <code>its army ÷ (its army + its enemy's)</code>, read when the hour is settled.</p>
+<h2 id="verify">the roll</h2><p>After the hour ends, SOVRA finds the <b>first Solana block whose time is at or after the top of the next hour</b> and hashes it with the hour and both coins:</p>
+<pre>roll = sha256("<span class="v">blockhash</span>:<span class="v">hour</span>:<span class="v">mintA</span>:<span class="v">mintB</span>")
+       first 6 bytes, as a number, ÷ 2^48
+A wins if roll &lt; oddsA</pre>
+<p><code>hour</code> is the hour number since 1970 (unix ms ÷ 3,600,000, rounded down). Every war on record stores its armies, odds, block slot, block hash and roll. To check one: <code>/api/sovra?a=verify&h=HOUR&x=MINT_A&y=MINT_B</code> looks the block up again and redoes the hash.</p>
+<h2 id="spoils">the spoils</h2><p>The winner takes <b>20% of the loser's land</b>. Land is never made or lost, only taken. Every nation starts at 100.</p>
+<h2 id="pad">the pad</h2><p>Coins launched on SOVRA's launchpad join the map with 100 land. Their 1% trading fee is both their army and their war chest. When one wins a war, 20% of the loser's chest goes to the winner's holders, in SOL. The pad isn't open yet; the launch page says so, and nothing is signed until it is.</p>
+<h2 id="limits">limits</h2><ul><li>Today the nations are coins that never signed up. Land is a score. Nothing moves in their wallets.</li><li>Armies are read from Jupiter's public data when an hour settles. If Jupiter is down, the settle waits.</li><li>The record is kept in SOVRA's store. Anyone can recheck a roll from the chain, but the record itself lives on SOVRA's server.</li><li>Memecoins can go to zero. A war chest only pays what trading put in.</li></ul>
+<h2 id="api">api</h2><p>Read-only JSON, no key.</p><pre><span class="v">GET</span> /api/sovra?a=world                nations, land, this hour's fights and odds, the record
+<span class="v">GET</span> /api/sovra?a=nation&m=MINT        one nation: tiles, neighbours, its fight, its record
+<span class="v">GET</span> /api/sovra?a=verify&h=H&x=A&y=B   the block, the hash and the roll for one war
+<span class="v">GET</span> /api/sovra?a=config               the rules as numbers</pre>
+<h2 id="terminal">terminal</h2><p>Press <code>/</code> anywhere. Try <code>war</code>, <code>world</code>, <code>nation $TICKER</code>, <code>next</code>, <code>open map</code>.</p>
+</article></section>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:14px"><span data-mark></span>SOVRA</a><span>Every coin is a nation.</span><span class="sp"><a href="/map">map</a><a href="/launch">launch</a><a href="/docs">docs</a></span></div></footer>
+</main>
+<script src="/assets/js/core.js"></script><script>SOV.boot("docs");</script>
+</body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>the map · SOVRA</title>
+<meta name="description" content="The SOVRA world, live: every nation, every border, this hour's wars and the record of every roll.">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="the map · SOVRA"><meta property="og:description" content="The SOVRA world, live: every nation, every border, this hour's wars and the record of every roll."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="the map · SOVRA"><meta name="twitter:description" content="The SOVRA world, live: every nation, every border, this hour's wars and the record of every roll."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/ms8.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/mo4.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/sovra.css">
+</head><body>
+<header class="top"><a class="wm" href="/"><span data-mark></span>SOVRA</a>
+<nav class="links"><a href="/">Home</a><a href="/map">The map</a><a href="/launch">Launch</a><a href="/docs">Docs</a></nav>
+<div class="r"><span class="clock hide-s" title="time until the next war">next war <b data-clock>—</b></span><button class="ib" data-sound aria-label="sound" title="sound">♪</button><button class="btn sm v" data-wallet>connect</button></div><div class="prog"></div></header>
+<main class="mapgrid">
+  <div class="mapwrap"><canvas class="mapcv" id="map" aria-label="the map"></canvas>
+    <div style="position:absolute;left:16px;top:14px;display:flex;gap:8px;align-items:center"><span class="live"><span class="dot" id="ldot"></span><span id="ltxt">reading the world…</span></span></div>
+    <div style="position:absolute;left:16px;bottom:14px;font:400 11px var(--mo);color:var(--dim)">a dot is a tile · white shades are nations · red rings fight this hour · click a nation</div></div>
+  <aside class="side">
+    <div class="card"><div class="k">the bell</div><div class="big v" data-clock style="margin-top:6px">—</div><div class="dim" style="font:400 12px var(--mo);margin-top:6px">every war settles at the top of the hour</div></div>
+    <div class="card" id="nat"><div class="k">a nation</div><div class="empty">click a nation on the map, or one below.</div></div>
+    <div class="card"><div class="k">this hour's wars</div><div class="fights" id="fights" style="margin-top:10px"><div class="empty">reading…</div></div></div>
+    <div class="card"><div class="k">the record</div><div class="log" id="log" style="margin-top:6px"><div class="empty">no war on the record yet.</div></div></div>
+    <div class="card"><div class="k">nations · strongest army first</div><div id="list" style="margin-top:6px"></div></div>
+  </aside>
+  <div class="tip" id="tip"></div>
+</main>
+<script src="/assets/js/core.js"></script><script src="/assets/js/world.js"></script><script src="/assets/js/map.js"></script><script src="/assets/js/mappage.js"></script>
+</body></html>
