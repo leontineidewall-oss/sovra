@@ -9,10 +9,23 @@ srv.listen(4441, async () => {
     await p.addInitScript(w => { window.phantom = { solana: { async connect(){ return { publicKey: { toString: () => w } }; }, async disconnect(){} } }; }, M.coins[0].id);
     await p.goto(U + url); await p.waitForTimeout(o.wait || 1800); return p; };
   const txt = (p, s) => p.textContent(s);
-  let p = await page("/");
+  // the gate
+  let p = await page("/", { wait: 2600 });
+  t(/24 nations/.test(await txt(p, "#gline")) && /next war \d\d:\d\d/.test(await txt(p, "#gline")), "gate: live line");
+  const gd = await p.evaluate(() => { const c = document.querySelector("#gate"), d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4 * 40) if (d[i] > 0) n++; return n; }); t(gd > 500, "gate: the name in dots draws");
+  await p.mouse.move(700, 420); await p.mouse.click(300, 800); await p.keyboard.type("sovra"); await p.waitForTimeout(400);
+  await p.click("#enter"); await p.waitForTimeout(2200); t(p.url().endsWith("/home"), "gate: enter dives to home");
+  p = await page("/home");
   t((await txt(p, "#s1")) === "24" && +(await txt(p, "#s2")) >= 8, "home: live strip");
   t(/^\d\d:\d\d$/.test(await txt(p, "#s3")), "home: the bell counts down");
-  t((await p.$$("#fights .fight")).length === +(await txt(p, "#s2")), "home: this hour's wars listed");
+  t((await p.$$("#board .br")).length === +(await txt(p, "#s2")), "home: the board lists this hour's wars"); await p.waitForTimeout(1200);
+  t(/\$C\d+/.test((await txt(p, "#board")).replace(/\s/g, "")), "home: the board flaps to tickers");
+  t(/\$C\d+.*army/.test(await txt(p, "#tape")), "home: the tape");
+  await p.evaluate(() => document.querySelector("#odds").scrollIntoView()); await p.click("#mroll"); await p.waitForTimeout(2000); t(/wins/.test(await txt(p, "#mv")) && /practice roll/.test(await txt(p, "#mr")), "home: the odds machine rolls");
+  await p.$eval("#ra", e => { e.value = 1000; e.dispatchEvent(new Event("input")); }); await p.$eval("#rb", e => { e.value = 1; e.dispatchEvent(new Event("input")); }); t(/100%/.test(await txt(p, "#mo")), "home: odds follow the armies");
+  await p.evaluate(() => document.querySelector("#api").scrollIntoView()); await p.waitForTimeout(1500); t(/"nations"/.test(await txt(p, "#cout")) && /200/.test(await txt(p, "#cout")), "home: the console runs world");
+  await p.click('#ctabs [data-c="config"]'); await p.waitForTimeout(800); t(/"spoils"/.test(await txt(p, "#cout")), "home: the console runs config");
+  t((await p.$$("#rail a")).length >= 8, "home: the section rail");
   t(/live · 24 nations/.test(await txt(p, "#ltxt")), "home: live pill");
   t(/no war on the record yet/.test(await txt(p, "#lastwar")), "home: honest empty record");
   const px = await p.evaluate(() => { const c = document.querySelector("#minimap"), x = c.getContext("2d"), d = x.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4 * 50) if (d[i] > 0) n++; return n; }); t(px > 200, "home: the minimap draws");
@@ -21,7 +34,7 @@ srv.listen(4441, async () => {
   await p.keyboard.press("/"); await p.waitForTimeout(300); const run = async c => { await p.fill("#termpop input", c); await p.press("#termpop input", "Enter"); await p.waitForTimeout(800); return txt(p, "#termpop .tb"); };
   t(/war/.test(await run("help")), "terminal: help"); t(/\$C\d+.*army/.test(await run("world")), "terminal: world"); t(/vs/.test(await run("war")), "terminal: war"); t(/nation.*\$C29/.test(await run("nation $C29")), "terminal: nation"); t(/no nation called/.test(await run("nation $ZZZ")), "terminal: unknown nation");
   // an hour passes: the record fills
-  await (await b.newPage()).goto(U + "/__hour"); p = await page("/", { wait: 2500 }); t(/winner/.test(await txt(p, "#lastwar")) && /block/.test(await txt(p, "#lastwar")), "home: the last war on record after the hour");
+  await (await b.newPage()).goto(U + "/__hour"); p = await page("/home", { wait: 2500 }); t(/winner/.test(await txt(p, "#lastwar")) && /block/.test(await txt(p, "#lastwar")), "home: the last war on record after the hour");
   // the map
   p = await page("/map", { wait: 2500 }); t((await p.$$("#list .kv")).length === 24, "map: 24 nations listed");
   t((await p.$$("#log a")).length > 0, "map: the record");
@@ -43,7 +56,7 @@ srv.listen(4441, async () => {
   p = await page("/nowhere"); t(/off the map/.test(await txt(p, "body")), "404");
   // verify a real war through the api
   p = await page("/map", { wait: 2000 }); const v = await p.evaluate(async () => { const w = await (await fetch("/api/sovra?a=world")).json(); const x = w.wars[0]; const r = await (await fetch("/api/sovra?a=verify&h=" + x.h + "&x=" + x.a + "&y=" + x.b)).json(); return Math.abs(r.r - x.r) < 1e-6; }); t(v, "verify matches the record");
-  for (const u of ["/", "/map", "/launch", "/docs"]) { const q = await page(u, { vp: { width: 390, height: 844 }, wait: 2200 }); const w = await q.evaluate(() => document.documentElement.scrollWidth); t(w <= 390, "mobile width " + u + " " + w); }
+  for (const u of ["/", "/home", "/map", "/launch", "/docs"]) { const q = await page(u, { vp: { width: 390, height: 844 }, wait: 2200 }); const w = await q.evaluate(() => document.documentElement.scrollWidth); t(w <= 390, "mobile width " + u + " " + w); }
   t(errs.length === 0, "no page errors:\n" + errs.join("\n"));
   console.log(ok + " pass, " + bad + " fail"); await b.close(); srv.close(); process.exit(bad ? 1 : 0);
 });

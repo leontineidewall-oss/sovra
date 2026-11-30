@@ -15,7 +15,7 @@ const fresh = () => { L.memo.clear(); };
   t(new Set(w.pairs.flatMap(p => [p.a, p.b])).size === w.pairs.length * 2, "nobody fights twice in an hour");
   t(w.next === (Math.floor(M.now / 3600e3) + 1) * 3600e3 && w.wars.length === 0, "next war time, no wars yet");
   // the pairs are frozen for the hour even if the armies change
-  M.coins[5].stats1h.buyVolume = 9e6; fresh(); r = await call("a=world"); t(JSON.stringify(r.body.pairs.map(p => [p.a, p.b])) === JSON.stringify(w.pairs.map(p => [p.a, p.b])), "pairs frozen for the hour");
+  M.coins[29].stats1h.buyVolume = 9e6; fresh(); r = await call("a=world"); t(JSON.stringify(r.body.pairs.map(p => [p.a, p.b])) === JSON.stringify(w.pairs.map(p => [p.a, p.b])), "pairs frozen for the hour");
   // the hour ends: the first world read settles it
   const h = Math.floor(M.now / 3600e3); M.now = (h + 1) * 3600e3 + 90e3; fresh(); r = await call("a=world");
   const wars = r.body.wars; t(wars.length === w.pairs.length && wars.every(x => x.h === h), "the hour settled: one result per pair");
