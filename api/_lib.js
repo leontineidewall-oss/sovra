@@ -40,7 +40,7 @@ async function nations(){ return cached("nations", 60e3, async () => {
   const by = new Map(); lists.flat().forEach(t => { if (t && t.id && !by.has(t.id)) by.set(t.id, t); });
   const vol = s => s ? (s.buyVolume || 0) + (s.sellVolume || 0) : 0;
   const out = [...by.values()].filter(t => isMeme(t) && (t.liquidity || 0) >= 40000 && (t.mcap || 0) >= 300000)
-    .map(t => ({ mint: t.id, sym: String(t.symbol || "?").slice(0, 12), name: String(t.name || "").slice(0, 40), army: Math.round(vol(t.stats1h)), vol24: Math.round(vol(t.stats24h)), liq: Math.round(t.liquidity || 0), mcap: Math.round(t.mcap || 0), price: t.usdPrice || null, ch1h: t.stats1h ? t.stats1h.priceChange : null, holders: t.holderCount || null, organic: t.organicScore != null ? Math.round(t.organicScore) : null }))
+    .map(t => ({ mint: t.id, sym: String(t.symbol || "?").replace(/^\$+/, "").slice(0, 12) || "?", name: String(t.name || "").slice(0, 40), army: Math.round(vol(t.stats1h)), vol24: Math.round(vol(t.stats24h)), liq: Math.round(t.liquidity || 0), mcap: Math.round(t.mcap || 0), price: t.usdPrice || null, ch1h: t.stats1h ? t.stats1h.priceChange : null, holders: t.holderCount || null, organic: t.organicScore != null ? Math.round(t.organicScore) : null }))
     .sort((a, b) => b.army - a.army).slice(0, N_NATIONS);
   if (!out.length) throw new Error("can't read the nations right now");
   return out; }); }
