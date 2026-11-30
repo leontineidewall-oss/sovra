@@ -1,111 +1,21 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SOVRA · every coin is a nation</title>
-<meta name="description" content="Every coin is a nation. Its trading is its army. Every hour, neighbours fight for the map, rolled by a Solana block hash.">
+<title>SOVRA</title>
+<meta name="description" content="Every coin is a nation. Its trading is its army. Every hour, neighbours fight for the map.">
 <meta name="theme-color" content="#050507">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="SOVRA · every coin is a nation"><meta property="og:description" content="Every coin is a nation. Its trading is its army. Every hour, neighbours fight for the map, rolled by a Solana block hash."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SOVRA · every coin is a nation"><meta name="twitter:description" content="Every coin is a nation. Its trading is its army. Every hour, neighbours fight for the map, rolled by a Solana block hash."><meta name="twitter:image" content="/og.jpg">
+<meta property="og:title" content="SOVRA"><meta property="og:description" content="Every coin is a nation. Its trading is its army. Every hour, neighbours fight for the map."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SOVRA"><meta name="twitter:description" content="Every coin is a nation. Its trading is its army. Every hour, neighbours fight for the map."><meta name="twitter:image" content="/og.jpg">
 <link rel="preload" href="/assets/fonts/ms8.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/mo4.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/sovra.css">
-</head><body>
-<div class="dotbg"></div>
-<header class="top"><a class="wm" href="/"><span data-mark></span>SOVRA</a>
-<nav class="links"><a href="/">Home</a><a href="/map">The map</a><a href="/launch">Launch</a><a href="/docs">Docs</a></nav>
-<div class="r"><span class="clock hide-s" title="time until the next war">next war <b data-clock>—</b></span><button class="ib" data-sound aria-label="sound" title="sound">♪</button><button class="btn sm v" data-wallet>connect</button></div><div class="prog"></div></header>
-<main>
-<section class="wrap hero2">
-  <div>
-    <span class="live"><span class="dot" id="ldot"></span><span id="ltxt">reading the world…</span></span>
-    <h1>Every coin<br>is a <em>nation.</em></h1>
-    <div class="sub">trading is the army <b>·</b> war every hour <b>·</b> winners take 20%</div>
-    <p class="lede">The busiest memecoins on Solana share one map. Every hour, neighbours fight. The bigger army has better odds, a Solana block hash rolls the dice, and the winner takes a fifth of the loser's land.</p>
-    <div class="cta"><a class="btn v" href="/map">Open the map</a><a class="btn" href="/launch">Launch a nation →</a></div>
-  </div>
-  <canvas class="globe" id="globe" aria-label="the world"></canvas>
-</section>
-<section class="wrap strip rv">
-  <div class="cells c5">
-    <div><div class="k">nations</div><div class="val" id="s1">—</div><div class="sub">on the map now</div></div>
-    <div><div class="k">fights this hour</div><div class="val" id="s2">—</div><div class="sub">neighbours only</div></div>
-    <div><div class="k">next war</div><div class="val v" id="s3" data-clock>—</div><div class="sub">at the top of the hour</div></div>
-    <div><div class="k">strongest army</div><div class="val" id="s4">—</div><div class="sub" id="s4s">—</div></div>
-    <div><div class="k">wars fought</div><div class="val" id="s5">—</div><div class="sub">on the record</div></div>
-  </div>
-</section>
-
-<section class="sec" id="how"><div class="wrap">
-  <div class="eyb"><b>01</b> the rules</div>
-  <h2 class="hd rv">Three rules.<br><em>One map.</em></h2>
-  <div class="rules3">
-    <div class="card rv"><span class="n">01 · the army</span><h3>Trading is strength.</h3><p>A nation's army is what its coin traded in the last hour, in dollars, read from Jupiter. Once SOVRA's own launchpad opens, a coin launched here fights with its fees.</p><div class="k">army = last hour's volume</div></div>
-    <div class="card rv"><span class="n">02 · the war</span><h3>Every hour, neighbours fight.</h3><p>At the start of each hour the map pairs every nation with a neighbour, strongest first. Your odds are your army over both armies. Nobody fights twice in an hour.</p><div class="k">odds = yours ÷ (yours + theirs)</div></div>
-    <div class="card rv"><span class="n">03 · the spoils</span><h3>The winner takes 20%.</h3><p>When the hour ends, the first Solana block of the next hour rolls the dice. The winner takes a fifth of the loser's land, and the map redraws its borders.</p><div class="k">land is taken, never made</div></div>
-  </div>
-</div></section>
-
-<section class="sec" id="map"><div class="wrap">
-  <div class="eyb"><b>02</b> the map, live</div>
-  <h2 class="hd rv">The world,<br><em>right now.</em></h2>
-  <p class="lede rv">Every dot is a tile of land. Shades of white are nations; red rings are at war this hour. Point at any nation to see who it fights.</p>
-  <div class="mapwrap rv" style="height:460px;margin-top:30px"><canvas class="mapcv" id="minimap"></canvas></div>
-  <div class="tip" id="tip"></div>
-  <a class="btn" href="/map" style="margin-top:14px">open the full map →</a>
-</div></section>
-
-<section class="sec" id="war"><div class="wrap split" style="align-items:start">
-  <div><div class="eyb"><b>03</b> this hour</div>
-  <h2 class="hd rv">This hour's<br><em>wars.</em></h2>
-  <p class="lede rv">Set at the top of the hour, settled at the next one. The bar is the odds right now; armies keep moving until the bell.</p>
-  <div class="clock" style="margin-top:20px">the bell in <b data-clock>—</b></div></div>
-  <div class="fights rv" id="fights"><div class="empty">reading the map…</div></div>
-</div></section>
-
-<section class="sec" id="roll"><div class="wrap split" style="align-items:start">
-  <div><div class="eyb"><b>04</b> the roll</div>
-  <h2 class="hd rv">Dice nobody<br><em>can load.</em></h2>
-  <p class="lede rv">SOVRA doesn't pick winners. The first block Solana makes in the next hour does. Anyone can redo the maths.</p></div>
-  <div class="rv"><div class="formula">roll = <b>sha256</b>(blockhash <b>:</b> hour <b>:</b> mintA <b>:</b> mintB)<br>first 6 bytes ÷ 2<sup>48</sup><br><br>A wins if roll &lt; armyA ÷ (armyA + armyB)</div>
-  <div class="card" style="padding:18px;margin-top:14px"><div class="k">the last war on record</div><div id="lastwar" style="margin-top:10px"><div class="empty">no war on the record yet. the first one settles at the top of the hour.</div></div></div></div>
-</div></section>
-
-<section class="sec" id="pad"><div class="wrap split">
-  <div><div class="eyb"><b>05</b> the launchpad</div>
-  <h2 class="hd rv">Launch a coin.<br><em>Found a nation.</em></h2>
-  <p class="lede rv">A coin launched on SOVRA joins the map with 100 land. Its 1% trading fee is its army and its war chest. When it wins a war, its holders take 20% of the loser's chest, paid in SOL.</p>
-  <div class="cta" style="display:flex;gap:10px;margin-top:26px"><a class="btn v" href="/launch">Launch a nation</a><span class="pill"><i></i><span id="padst">the pad opens soon</span></span></div></div>
-  <div class="card rv" style="padding:22px"><div class="k">a nation launched on SOVRA</div>
-    <div class="kv"><span>starts with</span><span>100 land</span></div><div class="kv"><span>army</span><span>its 1% trading fee</span></div><div class="kv"><span>a win pays</span><span>20% of the loser's chest</span></div><div class="kv"><span>paid to</span><span>its holders, in SOL</span></div><div class="kv"><span>launch fee</span><span>none · network fees only</span></div></div>
-</div></section>
-
-<section class="sec" id="limits"><div class="wrap">
-  <div class="eyb"><b>06</b> plainly</div>
-  <h2 class="hd rv">What it is.<br><span class="dk" style="color:var(--faint)">What it isn't.</span></h2>
-  <div class="rules3">
-    <div class="card rv"><h3 style="font-size:22px">A game on public data</h3><p>The nations on the map today are real coins, picked by trading on Jupiter. They didn't sign up, and nothing moves in their wallets. Land is a score.</p></div>
-    <div class="card rv"><h3 style="font-size:22px">Not a promise</h3><p>Winning land pays nothing for a coin that wasn't launched here. For coins launched on SOVRA, a chest only pays out what trading put in. No trades, no chest.</p></div>
-    <div class="card rv"><h3 style="font-size:22px">Checkable</h3><p>Every war shows its armies, its odds, the block it was rolled on and the roll itself. The docs show how to redo it.</p></div>
-  </div>
-</div></section>
-
-<section class="sec" id="faq"><div class="wrap">
-  <div class="eyb"><b>07</b> questions</div>
-  <h2 class="hd rv">Before the<br><em>bell.</em></h2>
-  <div class="faq rv">
-    <details><summary>Which coins are nations?</summary><p>The 24 memecoins on Solana that traded the most in the last hour, from Jupiter's public token lists, with at least $40K of liquidity and $300K market cap. Stocks, stablecoins and wrapped coins are left out. A coin that drops out keeps its land for when it comes back.</p></details>
-    <details><summary>How is the map drawn?</summary><p>One fixed continent of hex tiles. Each nation's capital is placed from its coin address, and tiles go to the nearest capital, weighted by land. More land, wider borders.</p></details>
-    <details><summary>Who decides who wins?</summary><p>The odds come from the armies; the roll comes from the hash of the first Solana block of the next hour. SOVRA can't see that hash before the hour is over.</p></details>
-    <details><summary>Can I lose money?</summary><p>Not by watching the map. Coins are coins: any memecoin can go to zero. A coin launched on SOVRA pays its holders from its war chest only when it wins.</p></details>
-    <details><summary>When does the launchpad open?</summary><p>Soon. The launch page shows the pad's status; until it opens, nothing is signed or sent.</p></details>
-  </div>
-</div></section>
-
-<section class="outro"><div class="wrap">
-  <h2 class="hd rv">Every coin<br>is a <em>nation.</em></h2>
-  <div class="cta rv"><a class="btn v" href="/map">Open the map</a><a class="btn" href="/docs">Read the rules</a></div>
-</div></section>
-<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:14px"><span data-mark></span>SOVRA</a><span>Every coin is a nation.</span><span class="sp"><a href="/map">map</a><a href="/launch">launch</a><a href="/docs">docs</a></span></div></footer>
-</main>
-<script src="/assets/js/core.js"></script><script src="/assets/js/world.js"></script><script src="/assets/js/globe.js"></script><script src="/assets/js/map.js"></script><script src="/assets/js/home.js"></script>
+</head><body class="gatebody">
+<canvas id="gate" aria-hidden="true"></canvas>
+<canvas id="gglobe" aria-label="the world"></canvas>
+<div class="gui" id="gui">
+  <div class="gline" id="gline">reading the world…</div>
+  <div class="gbtns"><a class="btn v" href="/home" id="enter">enter <span aria-hidden="true">→</span></a><a class="btn" href="/map">open the map</a></div>
+</div>
+<button class="ib gsnd" data-sound aria-label="sound" title="sound">♪</button>
+<script src="/assets/js/core.js"></script><script src="/assets/js/globe.js"></script><script src="/assets/js/gate.js"></script>
 </body></html>
