@@ -30,7 +30,7 @@ G.mount = (cv, o) => {
     const R = Math.min(W, H) * (o.scale || .38), cx = W / 2, cy = H / 2;
     x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
     // glow
-    const hg = x.createRadialGradient(cx, cy, R * .7, cx, cy, R * 1.7); hg.addColorStop(0, "rgba(255,61,90,.10)"); hg.addColorStop(1, "rgba(255,61,90,0)"); x.fillStyle = hg; x.fillRect(0, 0, W, H);
+    const hg = x.createRadialGradient(cx, cy, R * .7, cx, cy, Math.min(W, H) * .5); hg.addColorStop(0, "rgba(255,61,90,.10)"); hg.addColorStop(1, "rgba(255,61,90,0)"); x.fillStyle = hg; x.fillRect(0, 0, W, H);
     const g = x.createRadialGradient(cx - R * .3, cy - R * .35, R * .1, cx, cy, R); g.addColorStop(0, "#14161f"); g.addColorStop(1, "#07080c"); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R, 0, 6.2832); x.fill();
     if (war) { war.t += dt / 2.6; if (war.t >= 1.6) war = null; } if (!war && !RM && Math.random() < dt / 3) war = pickWar();
     const A = war ? war.A : -1, B = war ? war.B : -1, hot = war ? Math.min(1, war.t) : 0, dotR = Math.max(1, R / 105);

@@ -20,8 +20,12 @@ function land(){
     const nx = (c + (r & 1) * .5) / COLS - .5, ny = r / ROWS - .5, e = Math.sqrt(nx * nx * 1.1 + ny * ny * 2.6);
     const v = fbm(c / 7.5, r / 6) + .62 - e * 1.12; if (v > .5) t.push({ c, r, i: t.length });
   }
-  const at = new Map(t.map(x => [x.c + "," + x.r, x])); t.forEach(x => { x.nb = NB(x.r).map(([dc, dr]) => at.get((x.c + dc) + "," + (x.r + dr))).filter(Boolean).map(y => y.i); });
-  return (LAND = t);
+  // keep only the main continent: stray islands make lonely capitals
+  const key = x => x.c + "," + x.r; let at = new Map(t.map(x => [key(x), x])); const nbs = x => NB(x.r).map(([dc, dr]) => at.get((x.c + dc) + "," + (x.r + dr))).filter(Boolean);
+  const seen = new Set(); let best = []; t.forEach(x => { if (seen.has(key(x))) return; const comp = [], q = [x]; seen.add(key(x)); while (q.length) { const y = q.pop(); comp.push(y); nbs(y).forEach(z => { if (!seen.has(key(z))) { seen.add(key(z)); q.push(z); } }); } if (comp.length > best.length) best = comp; });
+  const keep = new Set(best.map(key)), u = t.filter(x => keep.has(key(x))).map((x, i) => ({ c: x.c, r: x.r, i }));
+  at = new Map(u.map(x => [key(x), x])); u.forEach(x => { x.nb = nbs(x).map(y => y.i); });
+  return (LAND = u);
 }
 function h32(s){ let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 // build the world for a set of nations: [{ mint, land }]
